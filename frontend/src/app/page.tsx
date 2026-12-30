@@ -35,7 +35,7 @@ export default function LandingPage() {
             <Link href="/driver/route" className="hover:text-slate-900">Route Map</Link>
             <Link href="/passenger/dashboard" className="hover:text-slate-900">Passenger</Link>
             <Link href="/admin/dashboard" className="hover:text-slate-900">Fleet Admin</Link>
-            <a href="http://localhost:8000/api/verify-apis" target="_blank" rel="noreferrer" className="text-emerald-700 hover:text-emerald-900 font-extrabold flex items-center gap-1">
+            <a href="/api/verify-apis" target="_blank" rel="noreferrer" className="text-emerald-700 hover:text-emerald-900 font-extrabold flex items-center gap-1">
               Verify APIs ↗
             </a>
           </nav>
@@ -388,7 +388,7 @@ export default function LandingPage() {
 
               {/* Link 8: Live API Verification */}
               <a
-                href="http://localhost:8000/api/verify-apis"
+                href="/api/verify-apis"
                 target="_blank"
                 rel="noreferrer"
                 className="group p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 bg-slate-50/60 hover:bg-white transition-all shadow-xs hover:shadow-md flex flex-col justify-between"

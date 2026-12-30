@@ -1,4 +1,8 @@
 /** @type {import('next').NextConfig} */
+const backendUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000')
+  .replace(/\/api\/?$/, '')
+  .replace(/\/+$/, '');
+
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
@@ -6,15 +10,15 @@ const nextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: 'http://127.0.0.1:8000/api/:path*',
+        destination: `${backendUrl}/api/:path*`,
       },
       {
         source: '/docs',
-        destination: 'http://127.0.0.1:8000/docs',
+        destination: `${backendUrl}/docs`,
       },
       {
         source: '/openapi.json',
-        destination: 'http://127.0.0.1:8000/openapi.json',
+        destination: `${backendUrl}/openapi.json`,
       },
     ];
   },

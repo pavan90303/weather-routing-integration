@@ -2,9 +2,10 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-# Load .env file from project root
-env_path = Path(__file__).resolve().parent.parent / ".env"
-load_dotenv(dotenv_path=env_path)
+# Load .env file from backend/ (fallback to project root for compatibility)
+_backend_env = Path(__file__).resolve().parent / ".env"
+_root_env = Path(__file__).resolve().parent.parent / ".env"
+load_dotenv(dotenv_path=_backend_env if _backend_env.exists() else _root_env)
 
 class Settings:
     PROJECT_NAME: str = "Smart Bus - Proactive Route Intelligence & Safety Backend"

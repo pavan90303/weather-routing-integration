@@ -16,10 +16,29 @@ An advanced, real-time route intelligence, weather hazard monitoring, and passen
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ Architecture & Project Structure
 
-- **Frontend**: Next.js 14, React 18, Tailwind CSS, Lucide Icons, Recharts.
-- **Backend**: Python FastAPI, Uvicorn, Pydantic, HTTPX.
+```text
+weather smart bus/
+├── frontend/                 # Next.js 14, React 18, Tailwind CSS, Lucide Icons, Recharts
+│   ├── src/
+│   ├── package.json
+│   ├── next.config.js
+│   ├── tsconfig.json
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   └── .env.example          # NEXT_PUBLIC_API_URL
+├── backend/                  # Python FastAPI, Uvicorn, Pydantic, HTTPX
+│   ├── models/
+│   ├── modules/
+│   ├── config.py
+│   ├── main.py
+│   ├── requirements.txt
+│   └── .env.example          # Backend API keys & server config
+├── .gitignore
+└── README.md
+```
+
 - **External Integrations**:
   - Open-Meteo Geocoding & Weather APIs
   - OpenRouteService & OSRM Routing Engines
@@ -36,22 +55,28 @@ An advanced, real-time route intelligence, weather hazard monitoring, and passen
 ### 1. Backend Setup
 
 ```bash
-# Navigate to backend directory
-cd backend
-
 # Install dependencies
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 
-# Run the FastAPI server
-uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
+# Copy backend environment config and set keys as needed
+cp backend/.env.example backend/.env
+
+# Run the FastAPI server from the project root
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 The backend will be available at `http://127.0.0.1:8000` (Swagger UI at `/docs`).
 
 ### 2. Frontend Setup
 
 ```bash
-# In the root project directory:
+# Navigate to frontend directory
+cd frontend
+
+# Install dependencies
 npm install
+
+# Copy frontend environment config
+cp .env.example .env.local
 
 # Start Next.js development server
 npm run dev
@@ -62,17 +87,8 @@ The application will be accessible at `http://localhost:3000`.
 
 ## ⚙️ Environment Configuration
 
-Copy `.env.example` to `.env` and configure any desired API keys:
-
-```env
-APP_MODE=LIVE
-PORT=8000
-HOST=0.0.0.0
-API_PREFIX=/api
-NEXT_PUBLIC_API_URL=http://localhost:8000
-OPENROUTESERVICE_API_KEY=
-OPENWEATHER_API_KEY=your_key_here
-```
+- **Backend (`backend/.env`):** copy from `backend/.env.example` (`APP_MODE`, `PORT`, `HOST`, `API_PREFIX`, `OPENROUTESERVICE_API_KEY`, `OPENWEATHER_API_KEY`, `ALERT_FEED_URL`).
+- **Frontend (`frontend/.env.local`):** copy from `frontend/.env.example` (`NEXT_PUBLIC_API_URL=http://localhost:8000`).
 
 ---
 
